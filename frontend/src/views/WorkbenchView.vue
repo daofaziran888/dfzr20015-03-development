@@ -15,6 +15,36 @@
       </div>
     </header>
 
+    <section v-if="meta.key === 'growth'" class="canal-entry-banner growth-canal-entry" data-testid="growth-canal-entry">
+      <div class="canal-entry-copy">
+        <h3>渠系补水勘查入口</h3>
+        <p>长势复测人从生长监测关联入口领取补水勘查记录，核对缺测样点，以及 D 等后到读数由谁接手复测。</p>
+        <ul v-if="canalSurveys.length" class="canal-entry-list">
+          <li v-for="survey in canalSurveys" :key="survey.id">
+            <RouterLink
+              class="canal-entry-link"
+              :to="{ path: '/canal', query: { from: 'growth', surveyId: survey.id } }"
+              :data-testid="`growth-canal-survey-${survey.code}`"
+            >
+              <span>{{ survey.code }} · {{ survey.title }}</span>
+              <small>{{ survey.status }} · {{ survey.claimedBy ?? '待复测员领取' }}</small>
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
+      <RouterLink class="btn primary canal-entry-button" to="/canal?from=growth" data-testid="growth-canal-open">
+        进入渠系简图并领取勘查
+      </RouterLink>
+    </section>
+
+    <section v-else-if="meta.key === 'irrigation'" class="canal-entry-banner" data-testid="irrigation-canal-entry">
+      <div class="canal-entry-copy">
+        <h3>渠系积水路线简图</h3>
+        <p>按上游到下游排列同一灌溉批次的渠段；已量深度直接列出，未量渠口保留“待测”记号，不把未知深度当作 0。</p>
+      </div>
+      <RouterLink class="btn primary canal-entry-button" to="/canal" data-testid="irrigation-canal-open">查看渠系路线简图</RouterLink>
+    </section>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -103,11 +133,14 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/local-service'
+import { getCanalState } from '@/api/canal-service'
 import type { EntryRow } from '@/data/types'
+import type { WaterSupplementSurvey } from '@/domain/canal'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
 const rows = ref<EntryRow[]>([])
+const canalSurveys = ref<WaterSupplementSurvey[]>([])
 const total = ref(0)
 const errorMessage = ref('')
 const filters = ref<Record<string, string>>({})
@@ -185,6 +218,7 @@ async function reload() {
     if (current !== requestNumber) return
     rows.value = payload.items
     total.value = payload.total
+    canalSurveys.value = getCanalState().surveys
   } catch (error) {
     if (current === requestNumber) errorMessage.value = error instanceof Error ? error.message : '业务列表读取失败'
   }

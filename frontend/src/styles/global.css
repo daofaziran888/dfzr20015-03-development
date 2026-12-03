@@ -253,3 +253,41 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* 灌溉/生长模块中的渠系补水勘查入口 */
+.canal-entry-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  padding: 16px 18px;
+  border: 1px solid #b9cfb0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #eef6ea, #fbfdf8);
+}
+.canal-entry-copy { min-width: 0; flex: 1; }
+.canal-entry-copy h3 { margin: 0 0 5px; font-size: 17px; color: #173c32; }
+.canal-entry-copy p { margin: 0; color: #50665e; font-size: 13px; line-height: 1.65; }
+.canal-entry-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.canal-entry-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border: 1px solid #d3e0d7;
+  border-radius: 9px;
+  background: #fff;
+  color: #175849;
+  text-decoration: none;
+  font-size: 13px;
+}
+.canal-entry-link:hover { border-color: #175849; box-shadow: 0 4px 14px rgb(23 88 73 / 10%); }
+.canal-entry-link small { color: #50665e; font-size: 12px; }
+.canal-entry-button { white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; }
+@media (max-width: 720px) {
+  .canal-entry-banner { padding: 14px; }
+  .canal-entry-button { width: 100%; justify-content: center; }
+}
